@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPN加速器购买页面</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+      color: #333;
+      text-align: center;
+    }
+    header {
+      background: #2196F3;
+      color: white;
+      padding: 20px 0;
+      font-size: 24px;
+    }
+    main {
+      padding: 40px 20px;
+    }
+    .plans {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .plan {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      width: 220px;
+    }
+    .plan h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+    .plan p {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+    .original-price {
+      text-decoration: line-through;
+      color: #999;
+      margin-right: 8px;
+    }
+    .discount-price {
+      color: #e53935;
+      font-weight: bold;
+    }
+    .plan button {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .plan button:hover {
+      background: #1976D2;
+    }
+    .warning {
+      margin-top: 40px;
+      padding: 15px;
+      background: #ffcccc;
+      border: 1px solid #cc0000;
+      color: #990000;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 40px;
+      padding: 10px;
+      background: #222;
+      color: #fff;
+      font-size: 14px;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .modal-content img {
+      max-width: 200px;
+    }
+    .close {
+      margin-top: 10px;
+      background: #ccc;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    VPN加速器购买页面
+  </header>
+
+  <main>
+    <h1>选择购买时长</h1>
+    <div class="plans">
+      <div class="plan">
+        <h2>一个月</h2>
+        <p><span class="discount-price">20元</span></p>
+        <button onclick="showQR('一个月 - 20元')">购买</button>
+      </div>
+      <div class="plan">
+        <h2>三个月</h2>
+        <p>
+          <span class="original-price">60元</span>
+          <span class="discount-price">55元</span>
+        </p>
+        <button onclick="showQR('三个月 - 55元')">购买</button>
+      </div>
+      <div class="plan">
+        <h2>一年</h2>
+        <p>
+          <span class="original-price">240元</span>
+          <span class="discount-price">220元</span>
+        </p>
+        <button onclick="showQR('一年 - 220元')">购买</button>
+      </div>
+    </div>
+
+    <div class="warning">
+      ⚠️ 警示：VPN加速器禁止用于任何违法行为，如使用违法网址和行为概不负责。
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 VPN加速器
+  </footer>
+
+  <div class="modal" id="qrModal">
+    <div class="modal-content">
+      <h3 id="planTitle"></h3>
+      <img src="qrcode.png" alt="付款二维码">
+      <br>
+      <button class="close" onclick="closeQR()">关闭</button>
+    </div>
+  </div>
+
+  <script>
+    function showQR(plan) {
+      document.getElementById('planTitle').innerText = '请选择支付方式: ' + plan;
+      document.getElementById('qrModal').style.display = 'flex';
+    }
+    function closeQR() {
+      document.getElementById('qrModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
